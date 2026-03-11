@@ -47,6 +47,13 @@
 		icon: 'ArrowsAltOutlined',
 	},
 
+	{
+		path: '/danhgia',
+		name: 'Đánh giá',
+		icon: 'StarOutlined',
+		component: './DanhGia',
+	},
+
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
