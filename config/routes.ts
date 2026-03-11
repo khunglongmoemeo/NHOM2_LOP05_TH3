@@ -23,6 +23,7 @@
       { path: '/danhmuc/nhanvien', name: 'Nhân viên', component: './DanhMuc/NhanVien' },
       { path: '/danhmuc/dichvu', name: 'Dịch vụ', component: './DanhMuc/DichVu' },
 	   { path: '/danhmuc/lichhen', name: 'Lịch hẹn', component: './DanhMuc/lichHen' },
+	   { path: '/danhmuc/thongke', name: 'Thống kê', component: './DanhMuc/ThongKe' },
     ],
   },
 

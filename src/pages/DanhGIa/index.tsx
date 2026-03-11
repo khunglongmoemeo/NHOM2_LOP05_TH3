@@ -11,7 +11,6 @@ const DanhGia = () => {
   const [form] = Form.useForm();
   const [replyForm] = Form.useForm();
 
-
   const loadData = async () => {
     const res = await request('/api/danhgia');
     setData(res);
@@ -37,13 +36,11 @@ const DanhGia = () => {
     });
   };
 
-  
   const openReply = (record: any) => {
     setSelected(record);
     setReplyOpen(true);
   };
 
- 
   const handleReply = () => {
     replyForm.validateFields().then((values) => {
       const newData = data.map((item) =>
@@ -102,11 +99,9 @@ const DanhGia = () => {
         style={{ marginTop: 20 }}
       />
 
-      
-
       <Modal
         title="Thêm đánh giá"
-        open={open}
+        visible={open}
         onOk={handleAdd}
         onCancel={() => setOpen(false)}
       >
@@ -133,10 +128,9 @@ const DanhGia = () => {
         </Form>
       </Modal>
 
-
       <Modal
         title="Phản hồi đánh giá"
-        open={replyOpen}
+        visible={replyOpen}
         onOk={handleReply}
         onCancel={() => setReplyOpen(false)}
       >

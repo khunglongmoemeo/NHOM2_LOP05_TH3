@@ -1,7 +1,7 @@
 import { useModel } from "umi";
-import { useState } from "react";
+import React, { useState } from "react";
 import { Card, Input, Select, DatePicker, TimePicker, Button, Table, Space, Tag } from "antd";
-import dayjs, { Dayjs } from "dayjs";
+import moment, { Moment } from "moment";
 
 export default function LichHen() {
 
@@ -14,10 +14,10 @@ export default function LichHen() {
     xoaLichHen
   } = useModel("lichHen");
 
-  const [tenKhach, setTenKhach] = useState<string>("");
-  const [nhanVienId, setNhanVienId] = useState<any>("");
-  const [ngay, setNgay] = useState<Dayjs | null>(null);
-  const [gio, setGio] = useState<Dayjs | null>(null);
+  const [tenKhach, setTenKhach] = useState("");
+  const [nhanVienId, setNhanVienId] = useState<number | undefined>();
+  const [ngay, setNgay] = useState<Moment | null>(null);
+  const [gio, setGio] = useState<Moment | null>(null);
 
   const datLich = () => {
 
@@ -29,9 +29,8 @@ export default function LichHen() {
     const ngayStr = ngay.format("YYYY-MM-DD");
     const gioStr = gio.format("HH:mm");
 
-    // Kiểm tra trùng lịch
     const trungLich = danhSachLichHen.some((lich: any) =>
-      lich.nhanVienId == nhanVienId &&
+      lich.nhanVienId === nhanVienId &&
       lich.ngay === ngayStr &&
       lich.gio === gioStr &&
       lich.trangThai !== "Hủy"
@@ -54,7 +53,7 @@ export default function LichHen() {
     themLichHen(lichMoi);
 
     setTenKhach("");
-    setNhanVienId("");
+    setNhanVienId(undefined);
     setNgay(null);
     setGio(null);
   };
@@ -67,8 +66,8 @@ export default function LichHen() {
     },
     {
       title: "Nhân viên",
-      render: (record: any) => {
-        const nv = employees.find((e: any) => e.id == record.nhanVienId);
+      render: (_: any, record: any) => {
+        const nv = employees.find((e: any) => e.id === record.nhanVienId);
         return nv?.name || nv?.ten;
       }
     },
@@ -82,7 +81,7 @@ export default function LichHen() {
     },
     {
       title: "Trạng thái",
-      render: (record: any) => {
+      render: (_: any, record: any) => {
 
         let color = "default";
 
@@ -96,7 +95,7 @@ export default function LichHen() {
     },
     {
       title: "Thao tác",
-      render: (record: any) => (
+      render: (_: any, record: any) => (
         <Space>
 
           <Button onClick={() => capNhatTrangThai(record.id, "Xác nhận")}>
@@ -129,15 +128,14 @@ export default function LichHen() {
         <Input
           placeholder="Tên khách"
           value={tenKhach}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            setTenKhach(e.target.value)
-          }
+          onChange={(e) => setTenKhach(e.target.value)}
         />
 
         <Select
           placeholder="Chọn nhân viên"
-          value={nhanVienId || undefined}
-          onChange={(value: any) => setNhanVienId(value)}
+          value={nhanVienId}
+          onChange={(value) => setNhanVienId(value)}
+          style={{ width: "100%" }}
         >
           {employees.map((nv: any) => (
             <Select.Option key={nv.id} value={nv.id}>
@@ -148,16 +146,14 @@ export default function LichHen() {
 
         <DatePicker
           style={{ width: "100%" }}
-          placeholder="Chọn ngày"
           value={ngay}
-          onChange={(value: Dayjs | null) => setNgay(value)}
+          onChange={(value) => setNgay(value)}
         />
 
         <TimePicker
           style={{ width: "100%" }}
-          placeholder="Chọn giờ"
           value={gio}
-          onChange={(value: Dayjs | null) => setGio(value)}
+          onChange={(value) => setGio(value)}
           format="HH:mm"
         />
 
@@ -177,5 +173,4 @@ export default function LichHen() {
     </Card>
 
   );
-
 }
